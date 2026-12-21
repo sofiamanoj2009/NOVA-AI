@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080816">
+<title>NOVA AI</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#080816;color:white;
+font-family:Arial,sans-serif;min-height:100vh;
+}
+header{text-align:center;padding:25px;border-bottom:1px solid #39245e}
+.logo{font-size:36px;color:#a78bfa;font-weight:bold}
+.sub{color:#aaa;font-size:13px}
+main{max-width:650px;margin:auto;padding:20px}
+.welcome{text-align:center;margin:35px 0}
+.welcome h1{font-size:29px}
+.welcome p{color:#aaa;line-height:1.6}
+.chat{background:#151528;border:1px solid #493477;border-radius:18px;padding:15px}
+#messages{min-height:190px}
+.msg{padding:12px;border-radius:12px;margin:10px 0;background:#29203f;line-height:1.5}
+.user{background:#34245e;text-align:right}
+.inputbox{display:flex;gap:8px;margin-top:15px}
+input{flex:1;min-width:0;padding:14px;border-radius:10px;border:1px solid #55417d;background:#090918;color:white}
+button{border:0;border-radius:10px;background:#8b5cf6;color:white;padding:13px 17px;font-weight:bold}
+footer{text-align:center;color:#777;font-size:12px;margin:25px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ NOVA AI</div>
+<div class="sub">YOUR PERSONAL AI ASSISTANT</div>
+</header>
+<main>
+<section class="welcome">
+<h1>Welcome to NOVA</h1>
+<p>Your ideas. Your intelligence. Your assistant.<br>
+A new journey begins here.</p>
+</section>
+<section class="chat">
+<div id="messages">
+<div class="msg">Hello! I'm NOVA ✨<br>
+Your personal assistant prototype. How can I help?</div>
+</div>
+<div class="inputbox">
+<input id="userInput" placeholder="Ask NOVA something...">
+<button onclick="sendMessage()">Send</button>
+</div>
+</section>
+</main>
+<footer>Created with passion by Sofia 💜</footer>
+<script>
+function sendMessage(){
+const input=document.getElementById("userInput");
+const messages=document.getElementById("messages");
+const question=input.value.trim();
+if(!question)return;
+const user=document.createElement("div");
+user.className="msg user";
+user.textContent=question;
+messages.appendChild(user);
+const reply=document.createElement("div");
+reply.className="msg";
+reply.textContent="I'm currently a demo prototype. My AI intelligence is still under development. ✨";
+messages.appendChild(reply);
+input.value="";
+}
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("./sw.js").catch(console.error);
+});
+}
+</script>
+</body>
+</html>
