@@ -1,0 +1,8 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="110" fill="#080816"/>
+<circle cx="256" cy="256" r="170" fill="#17112f" stroke="#8b5cf6" stroke-width="12"/>
+<path d="M256 90 L285 220 L415 256 L285 292 L256 422 L227 292 L97 256 L227 220 Z" fill="#a78bfa"/>
+<circle cx="256" cy="256" r="28" fill="#ffffff"/>
+<text x="256" y="475" text-anchor="middle" font-size="42" font-family="Arial" font-weight="bold" fill="#ffffff">NOVA</text>
+</svg>
